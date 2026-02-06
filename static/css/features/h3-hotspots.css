@@ -1,0 +1,173 @@
+/* H3 Hotspot Visualization Styles */
+
+/* Tooltip styling for H3 hotspots */
+.h3-hotspot-tooltip {
+    background: rgba(28, 28, 30, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 6px !important;
+    padding: 6px 10px !important;
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+    pointer-events: none !important;
+}
+
+.h3-hotspot-tooltip:before {
+    border-top-color: rgba(28, 28, 30, 0.95) !important;
+}
+
+/* Popup styling for H3 hotspots */
+.h3-hotspot-popup .leaflet-popup-content-wrapper {
+    background: rgba(28, 28, 30, 0.95) !important;
+    border-radius: 10px !important;
+    padding: 0 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+.h3-hotspot-popup .leaflet-popup-content {
+    margin: 0 !important;
+    padding: 15px !important;
+    color: #ffffff !important;
+    min-width: 200px !important;
+}
+
+.h3-hotspot-popup .leaflet-popup-tip {
+    background: rgba(28, 28, 30, 0.95) !important;
+}
+
+.h3-hotspot-popup .leaflet-popup-close-button {
+    color: #ffffff !important;
+    font-size: 18px !important;
+    padding: 5px !important;
+    margin: 5px !important;
+}
+
+.h3-hotspot-popup .leaflet-popup-close-button:hover {
+    color: #ff5252 !important;
+}
+
+/* Popup content styling */
+.h3-popup {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.h3-popup h4 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 8px;
+}
+
+.h3-popup p {
+    margin: 8px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.h3-popup p strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.h3-popup p small {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.6);
+    display: block;
+    margin-top: 8px;
+    word-break: break-all;
+}
+
+/* Tooltip content styling */
+.h3-tooltip {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.h3-tooltip strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.h3-tooltip small {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 10px;
+}
+
+/* H3 polygon hover effects */
+.leaflet-interactive {
+    transition: fill-opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+.leaflet-interactive:hover {
+    stroke-width: 3 !important;
+    fill-opacity: 0.9 !important;
+}
+
+/* Legend for H3 hotspots (if needed) */
+.h3-hotspot-legend {
+    background: rgba(28, 28, 30, 0.9);
+    border-radius: 8px;
+    padding: 12px;
+    color: #ffffff;
+    font-size: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.h3-hotspot-legend h4 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.h3-hotspot-legend-item {
+    display: flex;
+    align-items: center;
+    margin: 6px 0;
+}
+
+.h3-hotspot-legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    margin-right: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.h3-hotspot-legend-label {
+    flex: 1;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Control button for toggling H3 hotspots */
+.h3-hotspot-toggle {
+    background: rgba(28, 28, 30, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #ffffff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.h3-hotspot-toggle:hover {
+    background: rgba(44, 44, 46, 0.9);
+}
+
+.h3-hotspot-toggle.active {
+    background: rgba(76, 175, 80, 0.8);
+    border-color: rgba(76, 175, 80, 0.5);
+}
+
+.h3-hotspot-toggle.disabled {
+    background: rgba(158, 158, 158, 0.5);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+
+

@@ -1,0 +1,240 @@
+/* Map Specific Styles */
+
+/* Leaflet map container and adjustments */
+.leaflet-container {
+    background: #121212;
+    color: white;
+}
+
+/* Leaflet controls styling */
+.leaflet-control-container .leaflet-top,
+.leaflet-control-container .leaflet-bottom {
+    z-index: 1;
+}
+
+.leaflet-control-zoom {
+    border: none !important;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3) !important;
+}
+
+.leaflet-control-zoom a {
+    background-color: rgba(28, 28, 30, 0.95) !important;
+    color: #ffffff !important;
+    border-color: rgba(60, 60, 60, 0.5) !important;
+}
+
+.leaflet-control-zoom a:hover {
+    background-color: rgba(44, 44, 46, 0.95) !important;
+}
+
+/* Marker tooltips and popups */
+.leaflet-tooltip {
+    padding: 2px 6px;
+    background: rgba(0, 0, 0, 0.8);
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-size: 11px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.leaflet-tooltip:before {
+    display: none;
+}
+
+.leaflet-popup-content-wrapper {
+    background: rgba(28, 28, 30, 0.95);
+    color: white;
+    border-radius: 10px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.leaflet-popup-content {
+    margin: 0;
+    width: 300px !important;
+}
+
+.leaflet-popup-tip {
+    background: rgba(28, 28, 30, 0.95);
+}
+
+.leaflet-popup-close-button {
+    color: #ffffff !important;
+    font-size: 16px !important;
+    margin: 5px !important;
+}
+
+/* Marker popup styles */
+.marker-popup {
+    padding: 15px;
+}
+
+.marker-timeline {
+    margin-top: 10px;
+    position: relative;
+}
+
+.marker-timeline .timeline-item {
+    display: flex;
+    margin-bottom: 12px;
+    align-items: flex-start;
+    position: relative;
+}
+
+.marker-timeline .timeline-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #0a84ff;
+    margin-right: 10px;
+    margin-top: 2px;
+}
+
+.marker-timeline .timeline-time {
+    font-size: 12px;
+    color: #8e8e93;
+    margin-right: 10px;
+    min-width: 50px;
+}
+
+/* Horizontal Timeline for Order Markers */
+.order-timeline-horizontal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 5px;
+    margin-top: 10px;
+    position: relative;
+}
+
+.timeline-event-horizontal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1004;
+}
+
+.timeline-point {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #0a84ff;
+    margin-bottom: 5px;
+}
+
+.timeline-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.timeline-label-small {
+    font-size: 10px;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.timeline-time-small {
+    font-size: 9px;
+    color: #8e8e93;
+    white-space: nowrap;
+}
+
+.timeline-connector {
+    flex-grow: 1;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.2);
+    position: relative;
+    z-index: 1004;
+    margin: 0 5px;
+    align-self: center;
+}
+
+/* Map overlay container */
+.map-overlay-container {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1004;
+    pointer-events: none;
+}
+
+.map-overlay {
+    background-color: rgba(28, 28, 30, 0.9);
+    padding: 10px 15px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    margin-bottom: 10px;
+    max-width: 300px;
+    pointer-events: auto;
+}
+
+/* Map toggle buttons */
+.toggle-sidebar, 
+.toggle-order-history {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(28, 28, 30, 0.9);
+    color: white;
+    border: none;
+    border-radius: 0 8px 8px 0;
+    width: 20px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    padding: 0;
+    transition: all 0.3s ease;
+}
+
+.toggle-sidebar {
+    left: 300px;
+}
+
+.toggle-order-history {
+    right: 250px;
+    border-radius: 8px 0 0 8px;
+}
+
+/* Layer control styles */
+.layer-control {
+    background-color: rgba(28, 28, 30, 0.9);
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    margin-bottom: 10px;
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 2;
+}
+
+.layer-control h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.layer-item {
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.layer-checkbox {
+    margin-right: 8px;
+}
+
+.layer-label {
+    font-size: 13px;
+}

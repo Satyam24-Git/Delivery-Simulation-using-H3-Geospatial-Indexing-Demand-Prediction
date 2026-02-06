@@ -1,0 +1,62 @@
+[
+    {
+        "timestamp": "2024-10-20 06:00:00",
+        "pickup_name": "Dhanori",
+        "pickup_lat": 18.5890741,
+        "pickup_lng": 73.8880417,
+        "dropoff_name": "customer",
+        "dropoff_lat": 18.57217653986656,
+        "dropoff_lng": 73.85621096840796,
+        "distance_km": 1.667,
+        "platform": "zepto",
+        "estimated_duration": 25
+    },
+    {
+        "timestamp": "2024-10-20 06:00:00",
+        "pickup_name": "Vadgaon Sheri",
+        "pickup_lat": 18.5512070,
+        "pickup_lng": 73.9309760,
+        "dropoff_name": "customer",
+        "dropoff_lat": 18.522560771454135,
+        "dropoff_lng": 73.92113120077624,
+        "distance_km": 2.72,
+        "platform": "blinkit",
+        "estimated_duration": 30
+    },
+    {
+        "timestamp": "2024-10-20 06:00:01",
+        "pickup_name": "Amol Medical & General Stores",
+        "pickup_lat": 18.5515489,
+        "pickup_lng": 73.92080849999999,
+        "dropoff_name": "Gulistan Furnitures",
+        "dropoff_lat": 18.5442865,
+        "dropoff_lng": 73.911375,
+        "distance_km": 3.7333,
+        "platform": "zomato",
+        "estimated_duration": 35
+    },
+    {
+        "timestamp": "2024-10-20 06:00:50",
+        "pickup_name": "Smruti's Cafe",
+        "pickup_lat": 18.5757626,
+        "pickup_lng": 73.9128302,
+        "dropoff_name": "RIMS International School",
+        "dropoff_lat": 18.5813282,
+        "dropoff_lng": 73.8963431,
+        "distance_km": 2.6446,
+        "platform": "swiggy",
+        "estimated_duration": 30
+    },
+    {
+        "timestamp": "2024-10-20 06:01:00",
+        "pickup_name": "Kalyaninagar",
+        "pickup_lat": 18.5507651,
+        "pickup_lng": 73.9045824,
+        "dropoff_name": "customer",
+        "dropoff_lat": 18.547224393342397,
+        "dropoff_lng": 73.87384602881573,
+        "distance_km": 3.264,
+        "platform": "instamart",
+        "estimated_duration": 32
+    }
+]

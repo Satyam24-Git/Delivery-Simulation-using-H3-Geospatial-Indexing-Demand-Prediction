@@ -1,0 +1,219 @@
+/* Modal Components */
+
+/* Body styles when modal is open */
+body.modal-open .sidebar,
+body.modal-open .map-container,
+body.modal-open .control-buttons,
+body.modal-open .simulation-controls,
+body.modal-open .mode-selector,
+body.modal-open .toggle-sidebar,
+body.modal-open .toggle-order-history,
+body.modal-open .order-history-sidebar {
+    filter: blur(4px);
+    transition: filter 0.15s ease-in;
+    pointer-events: none;
+    z-index: auto !important; /* Override any existing z-index */
+}
+
+/* Explicitly exclude the Leaflet map from blurring */
+body.modal-open .leaflet-container,
+body.modal-open .leaflet-pane,
+body.modal-open .leaflet-map-pane,
+body.modal-open .leaflet-overlay-pane,
+body.modal-open .leaflet-shadow-pane,
+body.modal-open .leaflet-marker-pane,
+body.modal-open .leaflet-popup-pane,
+body.modal-open .leaflet-tooltip-pane {
+    filter: blur(4px) !important;
+    pointer-events: none !important;
+}
+
+body.modal-open .order-details-modal.active,
+body.modal-open .order-details-modal.active * {
+    filter: none !important;
+    pointer-events: auto;
+}
+
+/* Make sure metrics dashboard is explicitly included in the no-blur rule */
+body.modal-open .metrics-dashboard-modal.active,
+body.modal-open .metrics-dashboard-modal.active * {
+    filter: none !important;
+    pointer-events: auto;
+}
+
+/* Order Details Modal */
+.order-details-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3000; /* Increased from 2000 to be even higher than anything else */
+}
+
+/* Special z-index for metrics dashboard modal to ensure it's on top */
+.metrics-dashboard-modal {
+    z-index: 3000; /* Higher than any other element */
+}
+
+/* Special z-index for order details modal */
+#orderDetailsModal {
+    z-index: 3500; /* Higher than the metrics dashboard modal */
+}
+
+/* Make order details content appear above overlay */
+#orderDetailsModal .order-details {
+    z-index: 3600; /* Higher than the modal's z-index */
+}
+
+/* Set overlay z-index */
+#orderDetailsModal .modal-overlay {
+    z-index: 3550; /* Between modal and content z-index */
+}
+
+.order-details-modal.active {
+    display: block;
+}
+
+.order-details-modal.active ~ * {
+    filter: blur(4px);
+    pointer-events: none;
+}
+
+.modal-overlay {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    position: fixed;
+    inset: 0;
+    animation: fadeIn 150ms ease-in;
+    z-index: 3100; /* Increased from 2100 */
+}
+
+.metrics-dashboard-modal .modal-overlay {
+    z-index: 3100; /* Matches the standard modal overlay */
+}
+
+.order-details {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 520px;
+    background: #09090b;
+    border: 1px solid rgba(63, 63, 70, 0.4);
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3),
+                0 10px 30px rgba(0, 0, 0, 0.4),
+                0 0 50px -12px rgba(0, 0, 0, 0.3);
+    animation: contentShow 150ms ease-in;
+    padding: 0;
+    max-height: 85vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    z-index: 3200; /* Added explicit z-index, increased from 2200 */
+}
+
+.metrics-dashboard-modal .order-details {
+    z-index: 3201; /* Even higher than the modal itself */
+}
+
+.order-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border-bottom: 1px solid rgba(63, 63, 70, 0.4);
+}
+
+.order-details-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.order-details-close {
+    background: transparent;
+    border: none;
+    color: #71717a;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    width: auto;
+    height: auto;
+    margin: 0;
+}
+
+.order-details-close:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    transform: none;
+}
+
+/* Network Metrics Dashboard Styles */
+.metrics-dashboard-modal .metrics-dashboard {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    max-width: 1200px;
+    max-height: 85vh;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.metrics-dashboard-content {
+    overflow: auto;
+    padding: 0;
+    height: calc(100% - 60px);
+}
+
+.metrics-categories {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #0f0f13;
+}
+
+.metrics-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #09090b;
+}
+
+.metrics-content {
+    padding: 20px;
+    overflow: auto;
+    flex: 1;
+}
+
+@keyframes contentShow {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -48%) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+} 

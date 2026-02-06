@@ -1,0 +1,46 @@
+/* Base Styles and CSS Variables */
+
+:root {
+    --sidebar-bg: rgba(28, 28, 30, 0.95);
+    --text-color: #ffffff;
+    /* We'll add more variables as we refactor */
+}
+
+/* Typography and base element styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Manrope', sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+/* Reset styles for common elements */
+h1, h2, h3, h4, h5, h6, p {
+    margin-top: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Custom scrollbar styles */
+::-webkit-scrollbar {
+    width: 1px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 1px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 3px;
+}

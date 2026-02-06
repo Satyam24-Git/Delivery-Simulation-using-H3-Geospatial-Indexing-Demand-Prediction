@@ -1,0 +1,8 @@
+/* Card Components */
+
+/* Fix for the vertical number display in stat cards */
+.stat-value {
+    white-space: nowrap;
+}
+
+/* Keep all other card styles untouched */

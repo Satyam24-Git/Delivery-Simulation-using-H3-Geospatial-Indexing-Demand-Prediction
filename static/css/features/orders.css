@@ -1,0 +1,224 @@
+/* Order Styles */
+
+.order-history-container {
+    display: grid;
+    grid-template-columns: repeat(3, 31%);
+    gap: 8px;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    padding: 12px 8px;
+    position: relative;
+    justify-content: space-between;
+}
+
+.order-pill {
+    background: rgba(28, 28, 30, 0.95);
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    box-sizing: border-box;
+    z-index: 1;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 110px;
+}
+
+.order-pill:hover {
+    transform: scale(1.02);
+    border-color: rgba(247, 181, 0, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.order-id {
+    font-size: 0.9em;
+    font-weight: 600;
+    color: #f7b500;
+    margin: 0 0 4px 0;
+    transition: all 0.2s ease;
+}
+
+.platform-pill {
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.7em;
+    font-weight: 600;
+    display: inline-block;
+    min-width: 30px;
+    text-align: center;
+    margin: 2px 0;
+    transition: all 0.2s ease;
+}
+
+.order-status {
+    font-size: 0.7em;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: auto;
+}
+
+/* Status-specific styling */
+.order-pill.pending {
+    border-color: rgba(255, 204, 0, 0.2);
+    background: linear-gradient(45deg, rgba(255, 204, 0, 0.05), rgba(28, 28, 30, 0.95));
+}
+
+.order-pill.active {
+    border-color: rgba(52, 199, 89, 0.2);
+    background: linear-gradient(45deg, rgba(52, 199, 89, 0.05), rgba(28, 28, 30, 0.95));
+}
+
+.order-pill.completed {
+    border-color: rgba(139, 92, 246, 0.2); 
+    background: linear-gradient(45deg, rgba(139, 92, 246, 0.05), rgba(28, 28, 30, 0.95)); 
+    opacity: 0.9;
+}
+
+/* Enhanced status indicators */
+.order-status.pending {
+    background-color: rgba(255, 204, 0, 0.1);
+    color: #FFD60A;
+    border: 1px solid rgba(255, 204, 0, 0.2);
+}
+
+.order-status.active {
+    background-color: rgba(52, 199, 89, 0.1);
+    color: #32D74B;
+    border: 1px solid rgba(52, 199, 89, 0.2);
+}
+
+.order-status.completed {
+    background-color: rgba(139, 92, 246, 0.1);
+    color: #8b5cf6;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+/* Platform Pills */
+.platform-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.platform-pill.blinkit {
+    background: rgba(255, 225, 27, 0.2);
+    color: #FFE11B;
+}
+
+.platform-pill.zepto {
+    background: rgba(107, 70, 193, 0.2);
+    color: #6B46C1;
+}
+
+.platform-pill.instamart {
+    background: rgba(255, 107, 0, 0.2);
+    color: #FF6B00;
+}
+
+.platform-pill.swiggy {
+    background: rgba(252, 128, 25, 0.2);
+    color: #FC8019;
+}
+
+.platform-pill.zomato {
+    background: rgba(226, 55, 68, 0.2);
+    color: #E23744;
+}
+
+.platform-pill.unknown {
+    background: rgba(161, 161, 170, 0.2);
+    color: #a1a1aa;
+}
+
+/* Add loading animation */
+@keyframes orderEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.order-pill {
+    animation: orderEntrance 0.3s ease-out;
+    animation-fill-mode: backwards;
+}
+
+/* Stagger the animations */
+.order-pill:nth-child(3n + 1) { animation-delay: 0.1s; }
+.order-pill:nth-child(3n + 2) { animation-delay: 0.2s; }
+.order-pill:nth-child(3n + 3) { animation-delay: 0.3s; }
+
+/* Platform-specific colors */
+.mini-platform-pill.zomato {
+    background-color: #CB202D;
+}
+
+.mini-platform-pill.swiggy {
+    background-color: #FC8019;
+}
+
+.mini-platform-pill.zepto {
+    background-color: #8F6BFF;
+}
+
+.mini-platform-pill.blinkit {
+    background-color: #FFD700;
+}
+
+.mini-platform-pill.blinkit .platform-label {
+    color: #333;
+}
+
+.mini-platform-pill.blinkit .platform-count {
+    color: #333;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.mini-platform-pill.instamart {
+    background-color: #F97316;
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-badge.pending {
+    background: rgba(249, 115, 22, 0.2);
+    color: #f97316;
+}
+
+.status-badge.active {
+    background: rgba(34, 197, 94, 0.2);
+    color: #22c55e;
+}
+
+.status-badge.completed {
+    background: rgba(139, 92, 246, 0.2);
+    color: #8b5cf6;
+}

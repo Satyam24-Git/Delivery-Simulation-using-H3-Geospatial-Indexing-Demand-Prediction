@@ -1,0 +1,253 @@
+/* Darkstore Queue Styles */
+.darkstore-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.darkstore-icon.low-utilization {
+    border-color: #4CAF50;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+}
+
+.darkstore-icon.medium-utilization {
+    border-color: #FFC107;
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.3);
+}
+
+.darkstore-icon.high-utilization {
+    border-color: #F44336;
+    box-shadow: 0 0 10px rgba(244, 67, 54, 0.3);
+}
+
+.darkstore-rider-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #2196F3;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+}
+
+/* Darkstore Tooltip Styles */
+.darkstore-tooltip {
+    min-width: 200px;
+    padding: 12px;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.darkstore-tooltip .platform {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.darkstore-tooltip .store-name {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.darkstore-tooltip .info-row {
+    margin-bottom: 6px;
+}
+
+.darkstore-tooltip .forecast-section {
+    margin-top: 8px;
+    white-space: pre-line;
+}
+
+.darkstore-tooltip .forecast-section > div:first-child {
+    margin-bottom: 4px;
+}
+
+.queue-section {
+    background: rgba(0, 0, 0, 0.02);
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+.queue-header {
+    font-weight: 500;
+    color: #333;
+    font-size: 14px;
+}
+
+.queue-count {
+    color: #666;
+}
+
+.queue-bar-container {
+    height: 8px;
+    background: #eee;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.queue-bar {
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.queue-bar.normal { background: #4CAF50; }
+.queue-bar.warning { background: #FFC107; }
+.queue-bar.critical { background: #F44336; }
+.queue-bar.low { background: #90CAF9; }
+
+.demand-section {
+    border-top: 1px solid #eee;
+    padding-top: 16px;
+}
+
+.current-demand {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.current-demand .value {
+    font-weight: bold;
+    color: #2196F3;
+}
+
+.forecast-container {
+    background: rgba(0, 0, 0, 0.02);
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.forecast-label {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.forecast-graph {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.forecast-hour {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.forecast-hour .hour {
+    color: #666;
+}
+
+.forecast-hour .demand {
+    font-weight: 500;
+    color: #2196F3;
+}
+
+.darkstore-header {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.darkstore-header strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.darkstore-name {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.darkstore-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-label {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.stat-value {
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Queue Progress Bar */
+.queue-progress {
+    width: 60px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-left: 8px;
+}
+
+.queue-progress-bar {
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.queue-progress-bar.low {
+    background: #4CAF50;
+}
+
+.queue-progress-bar.medium {
+    background: #FFC107;
+}
+
+.queue-progress-bar.high {
+    background: #F44336;
+}
+
+/* Demand Chart */
+.demand-chart {
+    margin-top: 10px;
+    height: 40px;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.demand-bar {
+    flex: 1;
+    background: rgba(33, 150, 243, 0.2);
+    min-width: 3px;
+    transition: height 0.3s ease;
+}
+
+.demand-bar.current {
+    background: rgba(33, 150, 243, 0.8);
+} 

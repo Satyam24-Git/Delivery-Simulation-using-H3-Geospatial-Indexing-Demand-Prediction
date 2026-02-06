@@ -1,0 +1,259 @@
+/* Metrics Dashboard Styles */
+
+/* Metric Cards Layout */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.metric-card {
+    background: #18181b;
+    border: 1px solid rgba(63, 63, 70, 0.5);
+    border-radius: 8px;
+    padding: 16px;
+    transition: all 0.2s ease;
+}
+
+.metric-card:hover {
+    border-color: rgba(63, 63, 70, 0.8);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.metric-card-large {
+    grid-column: span 2;
+}
+
+@media (max-width: 768px) {
+    .metric-card-large {
+        grid-column: span 1;
+    }
+}
+
+.metric-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.metric-header h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #e4e4e7;
+}
+
+.metric-value {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.metric-description {
+    font-size: 12px;
+    color: #a1a1aa;
+    margin-bottom: 12px;
+}
+
+/* Chart Containers */
+.chart-container {
+    height: 180px;
+    margin-top: 16px;
+    position: relative;
+}
+
+.time-distribution-chart-container {
+    height: 220px;
+    margin-top: 16px;
+    position: relative;
+}
+
+.time-distribution-card {
+    background: #18181b;
+    border: 1px solid rgba(63, 63, 70, 0.5);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.time-distribution-card h3 {
+    margin: 0 0 16px 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #e4e4e7;
+}
+
+/* Heatmap Container */
+.heatmap-container {
+    height: 200px;
+    margin-top: 16px;
+    position: relative;
+    background: #27272a;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.heatmap-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 16px;
+    text-align: center;
+}
+
+.heatmap-placeholder p {
+    margin: 4px 0;
+    color: #a1a1aa;
+    font-size: 12px;
+}
+
+/* Metric Change Indicators */
+.positive-change {
+    color: #22c55e;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.negative-change {
+    color: #ef4444;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Styling for empty chart messages */
+.no-chart-data, .no-simulation-data {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 1rem;
+    text-align: center;
+    color: #a1a1aa;
+    font-style: italic;
+    background-color: rgba(39, 39, 42, 0.5);
+    border-radius: 8px;
+}
+
+.no-simulation-data {
+    min-height: 300px;
+    margin: 2rem;
+    background-color: rgba(39, 39, 42, 0.7);
+}
+
+.no-simulation-data h3 {
+    color: #f7b500;
+    margin-bottom: 1rem;
+}
+
+.no-chart-data p, .no-simulation-data p {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+}
+
+/* Idle vs Occupied Visualization */
+.idle-occupied-bar {
+    height: 12px;
+    background: #27272a;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    margin: 12px 0;
+}
+
+.idle-bar {
+    height: 100%;
+    background-color: #f7b500;
+}
+
+.occupied-bar {
+    height: 100%;
+    background-color: #3b82f6;
+}
+
+.idle-occupied-legend {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    margin-right: 6px;
+}
+
+.idle-color {
+    background-color: #f7b500;
+}
+
+.occupied-color {
+    background-color: #3b82f6;
+}
+
+.legend-label {
+    font-size: 12px;
+    color: #a1a1aa;
+}
+
+/* Metric Object List */
+.metric-object-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.metric-object-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(63, 63, 70, 0.2);
+    font-size: 12px;
+}
+
+.metric-object-list li:last-child {
+    border-bottom: none;
+}
+
+.metric-object-list li span {
+    color: #a1a1aa;
+}
+
+/* Add styles for the metrics refresh button */
+.metrics-refresh-button {
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px;
+    margin-left: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    width: 30px;
+    height: 30px;
+    transition: background-color 0.2s;
+}
+
+.metrics-refresh-button:hover {
+    background-color: #2563eb;
+}
+
+.metrics-refresh-button .material-icons {
+    font-size: 16px;
+} 

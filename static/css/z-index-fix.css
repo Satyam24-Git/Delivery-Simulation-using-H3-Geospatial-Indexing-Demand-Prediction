@@ -1,0 +1,91 @@
+/* Z-index fixes for modal and UI components */
+
+/* Leaflet map */
+.leaflet-pane {
+    z-index: 400 !important;
+}
+
+.leaflet-control-container {
+    z-index: 800 !important;
+}
+
+/* UI Components */
+.sidebar {
+    z-index: 1000 !important;
+}
+
+.order-history-sidebar {
+    z-index: 1000 !important;
+}
+
+.simulation-controls {
+    z-index: 1002 !important;
+}
+
+.mode-selector {
+    z-index: 1002 !important;
+}
+
+.control-buttons {
+    z-index: 1002 !important;
+}
+
+.toggle-sidebar,
+.toggle-order-history {
+    z-index: 1001 !important;
+}
+
+/* Modal Components */
+.order-details-modal,
+.metrics-dashboard-modal {
+    z-index: 3000 !important;
+}
+
+/* Rider history modal should be above other modals */
+.rider-history-modal {
+    z-index: 4000 !important;
+}
+
+.modal-overlay {
+    z-index: 3100 !important;
+}
+
+/* Rider history modal overlay should be above other overlays */
+.rider-history-modal .modal-overlay {
+    z-index: 4100 !important;
+}
+
+.order-details,
+.metrics-dashboard {
+    z-index: 3200 !important;
+}
+
+.metrics-dashboard-modal .order-details {
+    z-index: 3201 !important;
+}
+
+/* Rider history modal content should be above other modal content */
+.rider-history-modal .rider-history {
+    z-index: 4200 !important;
+}
+
+/* When modal is open, ensure proper display order */
+body.modal-open .sidebar,
+body.modal-open .map-container,
+body.modal-open .control-buttons,
+body.modal-open .simulation-controls,
+body.modal-open .mode-selector,
+body.modal-open .toggle-sidebar,
+body.modal-open .toggle-order-history,
+body.modal-open .order-history-sidebar {
+    z-index: auto !important;
+}
+
+body.modal-open .order-details-modal.active,
+body.modal-open .metrics-dashboard-modal.active {
+    z-index: 3000 !important;
+}
+
+body.modal-open .rider-history-modal.active {
+    z-index: 4000 !important;
+} 

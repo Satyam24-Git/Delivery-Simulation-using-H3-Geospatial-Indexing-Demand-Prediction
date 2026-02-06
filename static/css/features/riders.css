@@ -1,0 +1,196 @@
+/* Rider Styles */
+
+.rider-stats {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rider-stats div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ffffff;
+    line-height: 1.4;
+}
+
+.rider-stats strong {
+    color: #f7b500;
+    margin-right: 4px;
+}
+
+.status-available, .status-busy, .status-offline {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 500;
+}
+
+.status-available {
+    background-color: #3b82f6;
+    color: #ffffff;
+}
+
+.status-busy {
+    background-color: #FFC107;
+    color: #000000;
+}
+
+.status-offline {
+    background-color: #ff3b30;
+    color: #ffffff;
+}
+
+.rider-stats .percentage {
+    font-size: 0.6em;
+    color: #8e8e93;
+    margin-left: 4px;
+    opacity: 0.8;
+    font-weight: normal;
+}
+
+.tooltip-value.status-available {
+    background-color: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+    border: 1px solid rgba(76, 175, 80, 0.4);
+}
+
+.tooltip-value.status-busy {
+    background-color: rgba(255, 193, 7, 0.2);
+    color: #FFC107;
+    border: 1px solid rgba(255, 193, 7, 0.4);
+}
+
+.tooltip-value.status-offline {
+    background-color: rgba(255, 59, 48, 0.2);
+    color: #ff3b30;
+    border: 1px solid rgba(255, 59, 48, 0.4);
+}
+
+/* Rider detail note for additional information */
+.rider-detail-note {
+    font-size: 0.65em;
+    color: rgba(255, 255, 255, 0.5);
+    font-style: italic;
+    margin-top: 2px;
+    display: block;
+}
+
+/* Platform Badges */
+.platform-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 500;
+}
+
+.qc-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 500;
+    background: #4CAF50;
+    color: white;
+}
+
+.platform-badge.blinkit {
+    background: #FFE11B;
+    color: #000000;
+}
+
+.platform-badge.swiggy {
+    background: #FC8019;
+    color: #FFFFFF;
+}
+
+.platform-badge.instamart {
+    background: #FF6B00;
+    color: #6B46C1;
+}
+
+.platform-badge.zomato {
+    background: #E23744;
+    color: #FFFFFF;
+}
+
+.platform-badge.zepto {
+    background: #6B46C1;
+    color: #FFFFFF;
+}
+
+.platform-badge.fleet {
+    background: rgba(247, 181, 0, 0.2);
+    color: #f7b500;
+}
+
+.platform-badge.network {
+    background: rgba(52, 199, 89, 0.2);
+    color: #34c759;
+}
+
+/* Rider Tooltip Styles */
+.rider-tooltip {
+    background-color: rgba(28, 28, 30, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    font-size: 11px;
+    z-index: 101;
+    pointer-events: none;
+    position: absolute;
+    white-space: nowrap;
+    color: #ffffff;
+    min-width: 200px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.leaflet-tooltip-top.rider-tooltip:before {
+    display: none;
+}
+
+.rider-tooltip::before {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid rgba(28, 28, 30, 0.95);
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.1));
+}
+
+.tooltip-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tooltip-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 0;
+}
+
+.tooltip-label {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tooltip-value {
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 11px;
+}
+
+/* Note: Marker styles are now centralized in components/markers.css */

@@ -1,0 +1,544 @@
+:root {
+    --sidebar-bg: rgba(28, 28, 30, 0.95);
+    --text-color: #ffffff;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Manrope', sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+#map {
+    height: 100vh;
+    width: 100%;
+    transition: margin-left 0.3s ease;
+}
+
+.controls {
+    margin-bottom: 25px;
+    margin-top: 25px;
+    padding: 20px;
+    background-color: rgba(44, 44, 46, 0.5);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.status {
+    margin-bottom: 12px;
+    padding: 10px;
+    background-color: #2c2c2e;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 6px;
+}
+
+.stat-card {
+    background: rgba(28, 28, 30, 0.95);
+    border-radius: 8px;
+    padding: 8px 10px;
+    transition: all 0.2s ease;
+    min-height: 75px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+/* Total Orders - Spans 3 columns */
+.stat-card:nth-child(1) {
+    grid-column: span 3;
+    background: linear-gradient(45deg, rgba(247, 181, 0, 0.1), rgba(28, 28, 30, 0.95));
+}
+
+/* Platform Riders card - Spans 3 columns */
+.stat-card:nth-child(8) {
+    grid-column: span 3;
+    height: auto;
+}
+
+.stat-card h4 {
+    color: #f7b500;
+    margin: 0 0 4px 0;
+    font-size: 0.75em;
+    font-weight: 500;
+    transition: transform 0.2s ease;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.2;
+    min-height: 1.2em;
+    display: flex;
+    align-items: center;
+    opacity: 0.9;
+}
+
+.stat-value {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #ffffff;
+    transition: transform 0.2s ease;
+    word-break: break-word;
+    margin-top: auto;
+    line-height: 1.2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    text-align: left;
+    width: 100%;
+}
+
+.distance-value {
+    color: rgba(255, 255, 255, 0.7);
+    text-align: left;
+    width: 100%;
+}
+
+.percentage-value {
+    font-size: 0.8em;
+    color: #ffffff;
+    font-weight: 500;
+    text-align: left;
+    width: 100%;
+}
+
+.percentage {
+    font-size: 0.5em;
+    color: #8e8e93;
+    opacity: 0.7;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+.stat-value .percentage {
+    margin-left: 2px;
+    position: relative;
+    top: -1px;
+}
+
+.rider-stats .percentage {
+    font-size: 0.5em;
+    color: #8e8e93;
+    opacity: 0.7;
+    font-weight: normal;
+    margin-left: 2px;
+}
+
+.platform-riders {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.platform-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    font-size: 0.7em;
+}
+
+.platform-label {
+    color: #f7b500;
+    opacity: 0.9;
+}
+
+.platform-value {
+    color: #ffffff;
+}
+
+.fleet-comparison {
+    color: #888;
+    font-size: 0.75em;
+    margin-top: 4px;
+    text-align: right;
+}
+
+.phase-indicator {
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.route-line {
+    stroke-width: 3;
+    opacity: 0.7;
+}
+
+.route-line.pickup {
+    stroke: #FF453A;
+    stroke-width: 3;
+    opacity: 0.7;
+}
+
+.route-line.dropoff {
+    stroke: #32D74B;
+    stroke-width: 3;
+    opacity: 0.7;
+}
+
+.route-line.empty {
+    stroke: #9C27B0;
+    stroke-width: 3;
+    opacity: 0.7;
+}
+
+.platform-info {
+    margin: 8px 0;
+    padding: 8px;
+    background: rgba(247, 181, 0, 0.1);
+    border-radius: 4px;
+    border: 1px solid rgba(247, 181, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.speed-control {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.speed-control label {
+    display: block;
+    margin-bottom: 10px;
+    color: #f7b500;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+#speedValue {
+    color: #f7b500;
+    font-weight: bold;
+    display: inline-block;
+    margin-left: 10px;
+}
+
+.map-legend {
+    position: absolute;
+    bottom: 30px;
+    right: 20px;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 16px;
+    border-radius: 12px;
+    z-index: 2;
+    font-size: 12px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin: 5px 0;
+}
+
+.legend-color {
+    width: 15px;
+    height: 15px;
+    margin-right: 8px;
+    border-radius: 50%;
+}
+
+.map-scale {
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #ffffff;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.platform-stats {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: rgba(54, 54, 54, 0.5);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.platform-stats .stat-card {
+    margin-bottom: 15px;
+    padding: 12px;
+    background: rgba(64, 64, 64, 0.5);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.2s ease;
+}
+
+.platform-stats .stat-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 215, 0, 0.3);
+}
+
+.platform-stats .stat-card h4 {
+    color: #f7b500;
+    margin: 0 0 10px 0;
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+.platform-stats .stat-card div {
+    color: #ffffff;
+    margin: 5px 0;
+    font-size: 0.9em;
+}
+
+.comparative-stats {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.comparison-card {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.comparison-card h4 {
+    margin: 0 0 8px 0;
+    font-size: 0.9em;
+    color: #f7b500;
+}
+
+.comparison-values {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.fleet-value, .network-value {
+    font-size: 0.85em;
+    color: #ffffff;
+}
+
+.change-value {
+    font-size: 0.8em;
+    color: #4CAF50;
+    margin-top: 4px;
+}
+
+.change-value.negative {
+    color: #f44336;
+}
+
+h3, h4 {
+    color: #ffffff;
+}
+
+/* Animated route styles */
+.animated-route {
+    animation: dash 30s linear infinite;
+}
+
+@keyframes dash {
+    to {
+        stroke-dashoffset: -1000;
+    }
+}
+
+/* Route styles */
+.leaflet-interactive.animated-route {
+    stroke-dasharray: 5, 10;
+    stroke-dashoffset: 0;
+}
+
+/* Route hover effects */
+.leaflet-interactive:hover {
+    opacity: 1 !important;
+    transition: opacity 0.3s ease;
+}
+
+/* Route highlight effect */
+.route-highlight {
+    filter: drop-shadow(0 0 3px rgba(0,0,0,0.3));
+    transition: all 0.3s ease;
+}
+
+.route-highlight:hover {
+    filter: drop-shadow(0 0 5px rgba(0,0,0,0.5));
+}
+
+/* Add hover effects */
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    background: rgba(38, 38, 40, 0.98);
+}
+
+.stat-card:hover h4 {
+    transform: translateX(4px);
+    color: #f7b500;
+}
+
+.stat-card:hover .stat-value {
+    transform: translateX(4px);
+}
+
+/* Add loading animation */
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-card {
+    animation: cardEntrance 0.3s ease-out;
+    animation-fill-mode: backwards;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.15s; }
+.stat-card:nth-child(3) { animation-delay: 0.2s; }
+.stat-card:nth-child(4) { animation-delay: 0.25s; }
+.stat-card:nth-child(5) { animation-delay: 0.3s; }
+.stat-card:nth-child(6) { animation-delay: 0.35s; }
+.stat-card:nth-child(7) { animation-delay: 0.4s; }
+.stat-card:nth-child(8) { animation-delay: 0.45s; }
+.stat-card:nth-child(9) { animation-delay: 0.5s; }
+.stat-card:nth-child(10) { animation-delay: 0.55s; }
+.stat-card:nth-child(11) { animation-delay: 0.6s; }
+.stat-card:nth-child(12) { animation-delay: 0.65s; }
+
+/* Add smooth transitions */
+.stat-card,
+.stat-card h4,
+.stat-value,
+.platform-stat,
+.fleet-comparison {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.export-button-container {
+    position: fixed;
+    top: 20px;
+    right: 70px;
+    z-index: 99;
+}
+
+.export-button {
+    background-color: rgba(28, 28, 30, 0.9);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+}
+
+.export-button:hover {
+    background-color: rgba(40, 40, 42, 0.9);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.export-button i {
+    color: #4CAF50;
+    font-size: 16px;
+}
+
+.export-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.marker-popup {
+    width: 200px;
+}
+
+#exportExcelBtn i {
+    color: #4CAF50;
+}
+
+#exportExcelBtn::after {
+    content: "Export to Excel";
+}
+
+/* Style for stop button */
+#stopButton {
+    color: #e6e6e6;
+}
+
+#stopButton:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+#stopButton:enabled {
+    color: #ff4d4d;
+}
+
+/* Style for reset button */
+#resetButton {
+    color: #ff9800;
+}
+
+/* Notification styling for Excel download */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    z-index: 10000;
+    transform: translateY(-100px);
+    opacity: 0;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.notification.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.notification-content {
+    display: flex;
+    align-items: center;
+}
+
+.notification-content i {
+    font-size: 18px;
+    margin-right: 10px;
+    color: #4CAF50;
+}
+
+.notification-content span {
+    font-size: 14px;
+}

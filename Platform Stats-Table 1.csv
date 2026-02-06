@@ -1,0 +1,7 @@
+platform,total_orders,completed_orders,completion_rate,total_riders,active_riders,available_riders,avg_pickup_time,avg_delivery_time,avg_total_time,avg_first_mile,avg_last_mile,avg_total_distance,total_distance
+Zepto,311,311,0,0,0,0,00:00:00,00:00:00,00:00:00,0,0,0,0
+Blinkit,357,357,0,0,0,0,00:00:00,00:00:00,00:00:00,0,0,0,0
+Instamart,304,304,0,0,0,0,00:00:00,00:00:00,00:00:00,0,0,0,0
+Zomato,789,788,0,0,0,0,00:00:00,00:00:00,00:00:00,0,0,0,0
+Swiggy,690,689,0,0,0,0,00:00:00,00:00:00,00:00:00,0,0,0,0
+Others,0,0,0,316,0,0,00:00:00,00:00:00,00:00:00,0,0,0,0

@@ -1,0 +1,234 @@
+.darkstore-marker {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.darkstore-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: rgba(33, 33, 33, 0.9);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    border: 2px solid;
+    transition: all 0.3s ease;
+}
+
+.darkstore-icon.low {
+    border-color: #4CAF50;
+}
+
+.darkstore-icon.medium {
+    border-color: #FFC107;
+}
+
+.darkstore-icon.high {
+    border-color: #F44336;
+}
+
+.darkstore-icon i {
+    font-size: 16px;
+    color: #ffffff;
+}
+
+.darkstore-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #2196F3;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.darkstore-popup {
+    padding: 10px;
+    min-width: 200px;
+}
+
+.darkstore-popup h3 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.darkstore-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+.stat-label {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.stat-value {
+    color: white;
+    font-weight: 500;
+}
+
+.darkstore-stat-item {
+    background: white;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.darkstore-stat-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.darkstore-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.darkstore-name {
+    font-weight: 600;
+    color: white;
+    font-size: 13px;
+}
+
+.utilization-badge {
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.utilization-badge.low {
+    background: rgba(76, 175, 80, 0.15);
+    color: #81c784;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.utilization-badge.medium {
+    background: rgba(255, 193, 7, 0.15);
+    color: #ffd54f;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.utilization-badge.high {
+    background: rgba(244, 67, 54, 0.15);
+    color: #e57373;
+    border: 1px solid rgba(244, 67, 54, 0.3);
+}
+
+.darkstore-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#darkstoreStats {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+}
+
+.darkstore-rider-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #ff4444;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    border: 1.5px solid rgba(33, 33, 33, 0.9);
+    transition: all 0.3s ease;
+}
+
+.leaflet-tooltip {
+    background: rgba(33, 33, 33, 0.95) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: white !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2) !important;
+}
+
+.leaflet-tooltip-top:before {
+    border-top-color: rgba(33, 33, 33, 0.95) !important;
+}
+
+.darkstore-tooltip {
+    padding: 12px;
+    min-width: 180px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Override any Leaflet default styles */
+.leaflet-tooltip.darkstore-tooltip {
+    background: rgba(33, 33, 33, 0.95) !important;
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+}
+
+.leaflet-tooltip-top.darkstore-tooltip:before {
+    border-top-color: rgba(33, 33, 33, 0.95) !important;
+}
+
+.queue-progress {
+    width: 60px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-left: 8px;
+}
+
+.queue-progress-bar {
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.queue-progress-bar.low {
+    background-color: #4CAF50;
+}
+
+.queue-progress-bar.medium {
+    background-color: #FFC107;
+}
+
+.queue-progress-bar.high {
+    background-color: #F44336;
+} 

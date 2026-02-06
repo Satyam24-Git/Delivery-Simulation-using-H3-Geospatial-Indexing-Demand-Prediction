@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Project specific
+*.log
+.DS_Store
+*.db
+*.sqlite3 
+
+simulation_checkpoints.json
+
+# ML Model files (large binary files)
+models/*.pkl
+models/*.h5
+models/*.pth
+models/*.pt
+!models/README.md
+
+# OSRM routing data (large binary files - do not track in git)
+scripts/osrm_data/
+*.osrm*
+*.osm.pbf

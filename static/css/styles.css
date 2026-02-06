@@ -1,0 +1,616 @@
+/* Darkstore Queue Styles */
+.darkstore-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.darkstore-icon.low-utilization {
+    border-color: #4CAF50;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+}
+
+.darkstore-icon.medium-utilization {
+    border-color: #FFC107;
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.3);
+}
+
+.darkstore-icon.high-utilization {
+    border-color: #F44336;
+    box-shadow: 0 0 10px rgba(244, 67, 54, 0.3);
+}
+
+.darkstore-rider-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #2196F3;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+}
+
+/* Vertical Order Details Modal Styles */
+.order-details-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    z-index: 101;
+}
+
+.order-details-modal.active {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 50px;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.order-details {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    max-height: 80vh;
+    background: #1a1a1a;
+    border-radius: 8px;
+    overflow-y: auto;
+    z-index: 101;
+    color: white;
+    padding: 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.order-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.order-details-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    flex: 1;
+    text-align: center;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+}
+
+.order-details-back {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    font-size: 14px;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.order-details-back:hover {
+    opacity: 1;
+}
+
+.order-details-close {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 4px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.order-details-close:hover {
+    opacity: 1;
+}
+
+.order-details-content {
+    padding: 16px;
+}
+
+.order-detail-row {
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 8px;
+}
+
+.detail-label {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 4px;
+}
+
+.detail-value {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.platform-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.platform-pill.instamart {
+    background-color: #FF9800;
+    color: #000;
+}
+
+.platform-pill.zepto {
+    background-color: #9C27B0;
+    color: #fff;
+}
+
+.platform-pill.blinkit {
+    background-color: #FFEB3B;
+    color: #000;
+}
+
+.platform-pill.swiggy {
+    background-color: #FC8019;
+    color: #fff;
+}
+
+.platform-pill.zomato {
+    background-color: #E23744;
+    color: #fff;
+}
+
+.qc-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.qc-badge.yes {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.qc-badge.no {
+    background-color: #F44336;
+    color: white;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-left: 8px;
+}
+
+.status-badge.completed {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.status-badge.pending {
+    background-color: #FFC107;
+    color: black;
+}
+
+.status-badge.cancelled {
+    background-color: #F44336;
+    color: white;
+}
+
+.status-badge.assigned {
+    background-color: #2196F3;
+    color: white;
+}
+
+.status-badge.active {
+    background-color: #2196F3;
+    color: white;
+}
+
+.status-badge.delivering {
+    background-color: #9C27B0;
+    color: white;
+}
+
+/* Vertical timeline styles */
+.order-timeline-vertical {
+    margin-top: 8px;
+    padding: 0 16px 16px;
+}
+
+.timeline-event {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.timeline-event:last-child {
+    border-bottom: none;
+}
+
+.timeline-label {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.timeline-time {
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+}
+
+/* Darkstore Tooltip Styles */
+.darkstore-tooltip {
+    min-width: 200px;
+    padding: 12px;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.darkstore-tooltip .platform {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.darkstore-tooltip .store-name {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.darkstore-tooltip .info-row {
+    margin-bottom: 6px;
+}
+
+.darkstore-tooltip .forecast-section {
+    margin-top: 8px;
+    white-space: pre-line;
+}
+
+.darkstore-tooltip .forecast-section > div:first-child {
+    margin-bottom: 4px;
+}
+
+.queue-section {
+    background: rgba(0, 0, 0, 0.02);
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+.queue-header {
+    font-weight: 500;
+    color: #333;
+    font-size: 14px;
+}
+
+.queue-count {
+    color: #666;
+}
+
+.queue-bar-container {
+    height: 8px;
+    background: #eee;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.queue-bar {
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.queue-bar.normal { background: #4CAF50; }
+.queue-bar.warning { background: #FFC107; }
+.queue-bar.critical { background: #F44336; }
+.queue-bar.low { background: #90CAF9; }
+
+.demand-section {
+    border-top: 1px solid #eee;
+    padding-top: 16px;
+}
+
+.current-demand {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.current-demand .value {
+    font-weight: bold;
+    color: #2196F3;
+}
+
+.forecast-container {
+    background: rgba(0, 0, 0, 0.02);
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.forecast-label {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.forecast-graph {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.forecast-hour {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.forecast-hour .hour {
+    color: #666;
+}
+
+.forecast-hour .demand {
+    font-weight: 500;
+    color: #2196F3;
+}
+
+.darkstore-header {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.darkstore-header strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.darkstore-name {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.darkstore-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-label {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.stat-value {
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Queue Progress Bar */
+.queue-progress {
+    width: 60px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-left: 8px;
+}
+
+.queue-progress-bar {
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.queue-progress-bar.low {
+    background: #4CAF50;
+}
+
+.queue-progress-bar.medium {
+    background: #FFC107;
+}
+
+.queue-progress-bar.high {
+    background: #F44336;
+}
+
+/* Demand Chart */
+.demand-chart {
+    margin-top: 10px;
+    height: 40px;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.demand-bar {
+    flex: 1;
+    background: rgba(33, 150, 243, 0.2);
+    min-width: 3px;
+    transition: height 0.3s ease;
+}
+
+.demand-bar.current {
+    background: rgba(33, 150, 243, 0.8);
+}
+
+/* Add styles for the new shift and breaks section */
+
+/* Rider shift info in header */
+.rider-shift-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.on-break-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-top: 4px;
+    background-color: #ff9800;
+    color: white;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+.breaks-taken-info {
+    font-size: 0.75rem;
+    color: #777;
+    margin-top: 4px;
+}
+
+/* Shift details and break history styles */
+.shift-details {
+    margin-top: 15px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 10px 15px;
+    border: 1px solid #eee;
+}
+
+.shift-row {
+    display: flex;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+.shift-label {
+    width: 100px;
+    font-weight: 500;
+    color: #555;
+}
+
+.shift-value {
+    flex: 1;
+    color: #333;
+}
+
+.break-status {
+    display: inline-block;
+    padding: 2px 6px;
+    margin-left: 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    background-color: #eee;
+    color: #666;
+}
+
+.break-status.on-break {
+    background-color: #ff9800;
+    color: white;
+    font-weight: bold;
+}
+
+.breaks-history {
+    margin-top: 15px;
+}
+
+.break-history-title {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 500;
+}
+
+.breaks-list {
+    max-height: 120px;
+    overflow-y: auto;
+    border-radius: 6px;
+    border: 1px solid #eee;
+    background-color: #f9f9f9;
+}
+
+.break-item {
+    display: flex;
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.85rem;
+    align-items: center;
+}
+
+.break-item:last-child {
+    border-bottom: none;
+}
+
+.break-item.meal_break {
+    background-color: #fff5e6;
+    border-left: 3px solid #ff9800;
+}
+
+.break-item.short_break {
+    background-color: #e6f7ff;
+    border-left: 3px solid #1890ff;
+}
+
+.break-type {
+    width: 90px;
+    font-weight: 500;
+}
+
+.break-time {
+    flex: 1;
+    color: #666;
+}
+
+.break-duration {
+    width: 60px;
+    text-align: right;
+    font-weight: 500;
+} 

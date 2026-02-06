@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Delivery Simulation</title>
+    <!-- Add Google Fonts - Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Add Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <!-- Add MarkerCluster CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Add custom CSS -->
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+    <div id="map"></div>
+    <button class="toggle-sidebar" id="toggleSidebar">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+    <button class="toggle-order-history" id="toggleOrderHistory">
+        <i class="fas fa-chevron-right"></i>
+    </button>
+    
+    <!-- Add connection status indicator -->
+    <div id="connectionStatus" class="connection-status">Connected</div>
+    
+    <div class="order-history-sidebar" id="orderHistorySidebar">
+        <h3 class="order-history-title">
+            <span>Order Stats</span>
+        </h3>
+        <div class="stats-container" id="rightSideStats">
+            <div class="stat-card">
+                <h4>Orders Generated</h4>
+                <div class="stat-value" id="rightTotalOrders">0</div>
+                <div class="platform-breakdown">
+                    <div class="platform-subcard">
+                        <h5>Food</h5>
+                        <div class="platform-pills">
+                            <div class="mini-platform-pill zomato">
+                                <span class="platform-label">Zomato</span>
+                                <span class="platform-count" id="rightZomatoOrders">0</span>
+                            </div>
+                            <div class="mini-platform-pill swiggy">
+                                <span class="platform-label">Swiggy</span>
+                                <span class="platform-count" id="rightSwiggyOrders">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="platform-subcard">
+                        <h5>Quick Commerce</h5>
+                        <div class="platform-pills">
+                            <div class="mini-platform-pill zepto">
+                                <span class="platform-label">Zepto</span>
+                                <span class="platform-count" id="rightZeptoOrders">0</span>
+                            </div>
+                            <div class="mini-platform-pill blinkit">
+                                <span class="platform-label">Blinkit</span>
+                                <span class="platform-count" id="rightBlinkitOrders">0</span>
+                            </div>
+                            <div class="mini-platform-pill instamart">
+                                <span class="platform-label">Instamart</span>
+                                <span class="platform-count" id="rightInstamartOrders">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <h4>Active Orders</h4>
+                <div class="stat-value" id="rightActiveOrders">0</div>
+                <div class="platform-breakdown">
+                    <div class="platform-subcard">
+                        <h5>Food</h5>
+                        <div class="platform-pills">
+                            <div class="mini-platform-pill zomato">
+                                <span class="platform-label">Zomato</span>
+                                <span class="platform-count" id="rightActiveZomatoOrders">0</span>
+                            </div>
+                            <div class="mini-platform-pill swiggy">
+                                <span class="platform-label">Swiggy</span>
+                                <span class="platform-count" id="rightActiveSwiggyOrders">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="platform-subcard">
+                        <h5>Quick Commerce</h5>
+                        <div class="platform-pills">
+                            <div class="mini-platform-pill zepto">
+                                <span class="platform-label">Zepto</span>
+                                <span class="platform-count" id="rightActiveZeptoOrders">0</span>
+                            </div>
+                            <div class="mini-platform-pill blinkit">
+                                <span class="platform-label">Blinkit</span>
+                                <span class="platform-count" id="rightActiveBlinkitOrders">0</span>
+                            </div>
+                            <div class="mini-platform-pill instamart">
+                                <span class="platform-label">Instamart</span>
+                                <span class="platform-count" id="rightActiveInstamartOrders">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <h4>Completed Orders</h4>
+                <div class="stat-value" id="rightCompletedOrders">0</div>
+                <div class="platform-breakdown">
+                    <div class="platform-subcard">
+                        <h5>Food</h5>
+                        <div class="platform-pills">
+                            <div class="mini-platform-pill zomato">
+                                <span class="platform-label">Zomato</span>
+                                <span class="platform-count" id="rightCompletedZomatoOrders">0</span>
+                            </div>
+                            <div class="mini-platform-pill swiggy">
+                                <span class="platform-label">Swiggy</span>
+                                <span class="platform-count" id="rightCompletedSwiggyOrders">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="platform-subcard">
+                        <h5>Quick Commerce</h5>
+                        <div class="platform-pills">
+                            <div class="mini-platform-pill zepto">
+                                <span class="platform-label">Zepto</span>
+                                <span class="platform-count" id="rightCompletedZeptoOrders">0</span>
+                            </div>
+                            <div class="mini-platform-pill blinkit">
+                                <span class="platform-label">Blinkit</span>
+                                <span class="platform-count" id="rightCompletedBlinkitOrders">0</span>
+                            </div>
+                            <div class="mini-platform-pill instamart">
+                                <span class="platform-label">Instamart</span>
+                                <span class="platform-count" id="rightCompletedInstamartOrders">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderDetailsModal" class="order-details-modal">
+        <div class="modal-overlay"></div>
+        <div class="order-details">
+            <div class="order-details-header">
+                <h3>Order #01</h3>
+                <button class="order-details-close">
+                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="order-info">
+                <div class="order-info-item">
+                    <div class="order-info-label">Platform</div>
+                    <div class="order-info-value">
+                        <span class="platform-pill blinkit">blinkit</span>
+                    </div>
+                </div>
+                <div class="order-info-item">
+                    <div class="order-info-label">Rider</div>
+                    <div class="order-info-value">Unassigned</div>
+                </div>
+                <div class="order-info-item">
+                    <div class="order-info-label">First Mile Distance</div>
+                    <div class="order-info-value">0.00 km</div>
+                </div>
+                <div class="order-info-item">
+                    <div class="order-info-label">Last Mile Distance</div>
+                    <div class="order-info-value">0.00 km</div>
+                </div>
+                <div class="order-info-item">
+                    <div class="order-info-label">Total Distance</div>
+                    <div class="order-info-value">0.00 km</div>
+                </div>
+                <div class="order-info-item">
+                    <div class="order-info-label">Earnings</div>
+                    <div class="order-info-value">₹0.00</div>
+                </div>
+                <div class="order-info-item">
+                    <div class="order-info-label">Created</div>
+                    <div class="order-info-value">1/1/2023 12:00:00 PM</div>
+                </div>
+                <div class="order-info-item">
+                    <div class="order-info-label">QC Mode</div>
+                    <div class="order-info-value">
+                        <span class="qc-badge">No</span>
+                    </div>
+                </div>
+            </div>
+            <div class="order-timeline">
+                <!-- Timeline items will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Advanced Metrics Dashboard Modal -->
+    <div id="advancedMetricsModal" class="order-details-modal metrics-dashboard-modal">
+        <div class="modal-overlay"></div>
+        <div class="order-details metrics-dashboard">
+            <div class="order-details-header">
+                <h3>Advanced Metrics Dashboard</h3>
+                <button class="order-details-close" id="closeAdvancedMetrics">
+                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="metrics-dashboard-content">
+                <div class="metrics-categories">
+                    <div class="metrics-nav">
+                        <button class="metrics-nav-button active" data-category="rider_efficiency">
+                            <i class="fas fa-user-clock"></i>
+                            Efficiency
+                        </button>
+                        <button class="metrics-nav-button" data-category="order_metrics">
+                            <i class="fas fa-shopping-cart"></i>
+                            Orders
+                        </button>
+                        <button class="metrics-nav-button" data-category="time_metrics">
+                            <i class="fas fa-clock"></i>
+                            Time
+                        </button>
+                        <button class="metrics-nav-button" data-category="distance_analysis">
+                            <i class="fas fa-route"></i>
+                            Distance
+                        </button>
+                        <button class="metrics-nav-button" data-category="rider_metrics">
+                            <i class="fas fa-user"></i>
+                            Riders
+                        </button>
+                        <button class="metrics-nav-button" data-category="earnings_metrics">
+                            <i class="fas fa-coins"></i>
+                            Financial
+                        </button>
+                        <button class="metrics-nav-button" data-category="environmental_metrics">
+                            <i class="fas fa-leaf"></i>
+                            Environmental
+                        </button>
+                    </div>
+                    <div class="metrics-content">
+                        <!-- Metrics content will be dynamically populated -->
+                        <div id="metrics-loading">
+                            <i class="fas fa-spinner fa-spin"></i> Loading metrics data...
+                        </div>
+                        <div id="metrics-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rider Order History Modal -->
+    <div id="riderOrderHistoryModal" class="order-details-modal rider-history-modal">
+        <div class="modal-overlay"></div>
+        <div class="order-details rider-history">
+            <div class="order-details-header">
+                <h3>Rider <span id="riderHistoryId"></span> Orders</h3>
+                <button class="order-details-close" id="closeRiderOrderHistory">
+                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="rider-orders-container">
+                <div class="rider-order-pills" id="riderOrderPills">
+                    <!-- Order pills will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mode-selector">
+        <div class="mode-selector-label">Simulation Mode</div>
+        <div class="mode-toggle">
+            <input type="radio" id="networkMode" name="mode" value="network" checked>
+            <label for="networkMode">Network</label>
+            <input type="radio" id="fleetMode" name="mode" value="fleet">
+            <label for="fleetMode">Fleet</label>
+            <div class="slider"></div>
+        </div>
+        
+        <!-- Add platform selection checkboxes as part of mode-selector -->
+        <div class="platform-selector" id="platformSelector" style="display: none;">
+            <div class="platform-selector-label">Select Platforms</div>
+            <div class="platform-checkboxes">
+                <div class="platform-checkbox">
+                    <input type="checkbox" id="zomatoCheck" name="platform" value="zomato" checked>
+                    <label for="zomatoCheck">Zomato</label>
+                </div>
+                <div class="platform-checkbox">
+                    <input type="checkbox" id="swiggyCheck" name="platform" value="swiggy" checked>
+                    <label for="swiggyCheck">Swiggy</label>
+                </div>
+                <div class="platform-checkbox">
+                    <input type="checkbox" id="zeptoCheck" name="platform" value="zepto" checked>
+                    <label for="zeptoCheck">Zepto</label>
+                </div>
+                <div class="platform-checkbox">
+                    <input type="checkbox" id="blinkitCheck" name="platform" value="blinkit" checked>
+                    <label for="blinkitCheck">Blinkit</label>
+                </div>
+                <div class="platform-checkbox">
+                    <input type="checkbox" id="instamartCheck" name="platform" value="instamart" checked>
+                    <label for="instamartCheck">Instamart</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="simulation-controls">
+        <div class="mode-pill">
+            <span>Current Mode:</span>
+            <span class="current-mode" id="currentMode">Network</span>
+        </div>
+        <div class="timeline">
+            <div class="timeline-progress" id="timelineProgress"></div>
+        </div>
+        <div class="control-buttons">
+            <button class="control-button" id="startButton" data-tooltip="Click to start/pause, Right-click to pause">
+                <i class="fas fa-play"></i>
+            </button>
+            <button class="control-button" id="exportExcelBtn" title="Export to Excel">
+                <i class="fas fa-file-excel"></i>
+            </button>
+            <button class="control-button" id="toggleH3HotspotsBtn" title="Toggle H3 Hotspots" data-tooltip="Show/Hide High Demand H3 Cells">
+                <i class="fas fa-layer-group"></i>
+            </button>
+            <div class="time-displays">
+                <div class="simulation-time" id="simulationTime" title="Current simulation time">00:00:00</div>
+                <div class="elapsed-time" id="elapsedTime" title="Elapsed real time">00:00:00</div>
+            </div>
+            <div class="speed-control-compact">
+                <i class="fas fa-tachometer-alt"></i>
+                <input type="range" id="speedSlider" min="0.1" max="20" step="0.1" value="1">
+                <span id="speedValue">1.0x</span>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar" id="sidebar">
+        <h3 class="sidebar-title">
+            <img src="/static/dispatchlogo.png" alt="Logo">
+            <span>
+                Drone.ai
+                <div class="version-number">v0.3</div>
+            </span>
+        </h3>
+        <div class="status">
+            <h3 class="section-title">
+                Statistics 
+                <button id="toggleStatsPanel" class="minimize-stats-btn">
+                    <i class="fas fa-chevron-up"></i>
+                </button>
+            </h3>
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <h4>Total Orders</h4>
+                    <div class="stat-value" id="totalOrders">0</div>
+                    <div class="fleet-comparison" id="fleetTotalOrdersComparison"></div>
+                </div>
+                <div class="stat-card">
+                    <h4>Completed Orders</h4>
+                    <div class="stat-value" id="completedOrders">0</div>
+                    <div class="fleet-comparison" id="fleetCompletedOrdersComparison"></div>
+                </div>
+                <div class="stat-card">
+                    <h4>Active Riders</h4>
+                    <div class="stat-value" id="activeRiders">0</div>
+                    <div class="fleet-comparison" id="fleetActiveRidersComparison"></div>
+                </div>
+                <div class="stat-card">
+                    <h4>Available Riders</h4>
+                    <div class="stat-value" id="availableRiders">0</div>
+                    <div class="fleet-comparison" id="fleetAvailableRidersComparison"></div>
+                </div>
+                <div class="stat-card">
+                    <h4>Idle Riders</h4>
+                    <div class="stat-value" id="idleRiders">0</div>
+                    <div class="fleet-comparison" id="fleetIdleRidersComparison"></div>
+                </div>
+                <div class="stat-card">
+                    <h4>Total Riders Created</h4>
+                    <div class="stat-value" id="totalRidersCreated">0</div>
+                    <div class="fleet-comparison" id="fleetTotalRidersCreatedComparison"></div>
+                </div>
+                <div class="stat-card">
+                    <h4>Avg Orders/Rider</h4>
+                    <div class="stat-value" id="avgOrdersPerRider">0.0</div>
+                    <div class="fleet-comparison" id="fleetAvgOrdersPerRiderComparison"></div>
+                </div>
+                <div class="stat-card">
+                    <h4>Platform Riders</h4>
+                    <div class="platform-riders">
+                        <div class="platform-stat">
+                            <span class="platform-label">Zepto:</span>
+                            <span class="platform-value" id="zeptoRiders">0</span>
+                        </div>
+                        <div class="platform-stat">
+                            <span class="platform-label">Blinkit:</span>
+                            <span class="platform-value" id="blinkitRiders">0</span>
+                        </div>
+                        <div class="platform-stat">
+                            <span class="platform-label">Instamart:</span>
+                            <span class="platform-value" id="instamartRiders">0</span>
+                        </div>
+                        <div class="platform-stat">
+                            <span class="platform-label">Zomato:</span>
+                            <span class="platform-value" id="zomatoRiders">0</span>
+                        </div>
+                        <div class="platform-stat">
+                            <span class="platform-label">Swiggy:</span>
+                            <span class="platform-value" id="swiggyRiders">0</span>
+                        </div>
+                        <div class="platform-stat">
+                            <span class="platform-label">Others:</span>
+                            <span class="platform-value" id="otherRiders">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h4>Avg First Mile (km)</h4>
+                    <div class="stat-value" id="avgFirstMile">0.00</div>
+                    <div class="fleet-comparison" id="fleetAvgFirstMileComparison"></div>
+                </div>
+                <div class="stat-card">
+                    <h4>Avg Last Mile (km)</h4>
+                    <div class="stat-value" id="avgLastMile">0.00</div>
+                    <div class="fleet-comparison" id="fleetAvgLastMileComparison"></div>
+                </div>
+                <div class="stat-card">
+                    <h4>Avg Empty Mile (km)</h4>
+                    <div class="stat-value" id="avgEmptyMile">0.00</div>
+                    <div class="fleet-comparison" id="fleetAvgEmptyMileComparison"></div>
+                </div>
+                <div class="stat-card">
+                    <h4>Avg Rider Earnings</h4>
+                    <div class="stat-value" id="avgRiderEarnings">₹0.00</div>
+                    <div class="fleet-comparison" id="fleetAvgRiderEarningsComparison"></div>
+                </div>
+                <div class="stat-card">
+                    <h4>Total Logged Time (hr)</h4>
+                    <div class="stat-value" id="totalActiveTime">0.00</div>
+                    <div class="fleet-comparison" id="fleetTotalActiveTimeComparison"></div>
+                </div>
+                <div class="stat-card">
+                    <h4>Avg Logged Time/Rider (hr)</h4>
+                    <div class="stat-value" id="avgActiveTime">0.00</div>
+                    <div class="fleet-comparison" id="fleetAvgActiveTimeComparison"></div>
+                </div>
+                <div class="stat-card">
+                    <h4>Total Payments</h4>
+                    <div class="stat-value" id="totalPayments">₹0.00</div>
+                    <div class="fleet-comparison" id="fleetTotalPaymentsComparison"></div>
+                </div>
+            </div>
+            
+            <!-- Add comparative statistics section -->
+            <div class="comparative-stats" id="comparativeStats" style="display: none;">
+                <h3 class="section-title">Comparative Statistics</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h4>Total Orders</h4>
+                        <div class="comparison-values">
+                            <div class="fleet-value">Fleet: <span id="fleetTotalOrders">0</span></div>
+                            <div class="network-value">Network: <span id="networkTotalOrders">0</span></div>
+                            <div class="change-value" id="ordersChange">0%</div>
+                        </div>
+                    </div>
+                    <div class="comparison-card">
+                        <h4>Completed Orders</h4>
+                        <div class="comparison-values">
+                            <div class="fleet-value">Fleet: <span id="fleetCompletedOrders">0</span></div>
+                            <div class="network-value">Network: <span id="networkCompletedOrders">0</span></div>
+                            <div class="change-value" id="completedChange">0%</div>
+                        </div>
+                    </div>
+                    <div class="comparison-card">
+                        <h4>Total Riders</h4>
+                        <div class="comparison-values">
+                            <div class="fleet-value">Fleet: <span id="fleetTotalRiders">0</span></div>
+                            <div class="network-value">Network: <span id="networkTotalRiders">0</span></div>
+                            <div class="change-value" id="ridersChange">0%</div>
+                        </div>
+                    </div>
+                    <div class="comparison-card">
+                        <h4>Avg Orders/Rider</h4>
+                        <div class="comparison-values">
+                            <div class="fleet-value">Fleet: <span id="fleetAvgOrders">0.0</span></div>
+                            <div class="network-value">Network: <span id="networkAvgOrders">0.0</span></div>
+                            <div class="change-value" id="avgOrdersChange">0%</div>
+                        </div>
+                    </div>
+                    <div class="comparison-card">
+                        <h4>Total Distance</h4>
+                        <div class="comparison-values">
+                            <div class="fleet-value">Fleet: <span id="fleetTotalDistance">0.0</span> km</div>
+                            <div class="network-value">Network: <span id="networkTotalDistance">0.0</span> km</div>
+                            <div class="change-value" id="distanceChange">0%</div>
+                        </div>
+                    </div>
+                    <div class="comparison-card">
+                        <h4>Empty Miles</h4>
+                        <div class="comparison-values">
+                            <div class="fleet-value">Fleet: <span id="fleetEmptyMiles">0.0</span> km</div>
+                            <div class="network-value">Network: <span id="networkEmptyMiles">0.0</span> km</div>
+                            <div class="change-value" id="emptyMilesChange">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Add optimization goals section -->
+            <div class="optimization-goals" id="optimizationGoals" style="display: none;">
+                <h3 class="section-title">Optimization Goals</h3>
+                <div class="goals-grid">
+                    <div class="goal-card">
+                        <h4>Rider Reduction</h4>
+                        <div class="goal-description">Reduce total rider count by 10%</div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="riderReductionProgress"></div>
+                            <div class="progress-value" id="riderReductionValue">0%</div>
+                        </div>
+                    </div>
+                    <div class="goal-card">
+                        <h4>Empty Miles</h4>
+                        <div class="goal-description">Reduce empty miles by 15%</div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="emptyMilesProgress"></div>
+                            <div class="progress-value" id="emptyMilesValue">0%</div>
+                        </div>
+                    </div>
+                    <div class="goal-card">
+                        <h4>Earnings Per Hour</h4>
+                        <div class="goal-description">Increase earnings by 12%</div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="earningsProgress"></div>
+                            <div class="progress-value" id="earningsValue">0%</div>
+                        </div>
+                    </div>
+                    <div class="goal-card">
+                        <h4>Rider Utilization</h4>
+                        <div class="goal-description">Increase utilization by 20%</div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="utilizationProgress"></div>
+                            <div class="progress-value" id="utilizationValue">0%</div>
+                        </div>
+                    </div>
+                    <div class="goal-card">
+                        <h4>SLA Performance</h4>
+                        <div class="goal-description">Maintain > 95% SLA</div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="slaProgress"></div>
+                            <div class="progress-value" id="slaValue">0%</div>
+                        </div>
+                    </div>
+                    <div class="goal-card">
+                        <h4>Orders Per Rider</h4>
+                        <div class="goal-description">Increase by 15%</div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="ordersPerRiderProgress"></div>
+                            <div class="progress-value" id="ordersPerRiderValue">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add the advanced metrics button to the stats panel section -->
+            <div class="action-buttons">
+                <button id="openAdvancedMetrics" class="action-button">
+                    <i class="fas fa-chart-line"></i> View Advanced Metrics
+                </button>
+            </div>
+        </div>
+        
+        <!-- Rider Accordion Section -->
+        <div class="rider-section">
+            <h3 class="section-title">Riders</h3>
+            <div class="rider-accordion" id="riderAccordion">
+                <!-- Rider items will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <div class="map-legend">
+        <div class="legend-item">
+            <div class="legend-color" style="background: #4CAF50;"></div>
+            <span>Available Rider</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #f7b500;"></div>
+            <span>Busy Rider</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #4CAF50;"></div>
+            <span>Pickup Point</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #2196F3;"></div>
+            <span>Dropoff Point</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #4CAF50;"></div>
+            <span>Pickup Route</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #2196F3;"></div>
+            <span>Dropoff Route</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #9C27B0;"></div>
+            <span>Zepto Dark Store</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #FFEB3B;"></div>
+            <span>Blinkit Dark Store</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #FF9800;"></div>
+            <span>Instamart Dark Store</span>
+        </div>
+    </div>
+
+    <!-- Add Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <!-- Add MarkerCluster JS -->
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+    <!-- Add Socket.IO -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <!-- Include Chart.js library for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <!-- Include main JavaScript -->
+    <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html> 

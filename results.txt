@@ -1,0 +1,53 @@
+                                                                                                     
+================================================================================
+NETWORK METRICS SNAPSHOT AT SIMULATION TIME: 2024-10-20 20:55:34
+================================================================================
+RIDERS:
+  Active riders: 1337
+  Total created: 1337
+  Available riders: 2
+  Idle riders: 2
+
+ORDERS:
+  Completed: 32684/33731
+  Completion rate: 96.9%
+
+DISTANCE METRICS:
+  total_distance: 296406.23 km
+  total_first_mile: 66821.50 km
+  total_last_mile: 176156.38 km
+  total_empty_miles: 137459.53 km
+  avg_first_mile: 50.02 km
+  avg_last_mile: 131.85 km
+  avg_empty_mile: 102.89 km
+
+TIME METRICS:
+  avg_pickup_time: 2.69 seconds
+  avg_delivery_time: 7.10 seconds
+  rider_utilization_rate: 87.97%
+
+EARNINGS METRICS:
+  total_earnings: 4446093.42
+  avg_rider_earnings: 3327.91
+  earnings_per_hour: 923.86
+  earnings_per_km: 15.00
+
+SLA METRICS:
+  SLA compliance: 99.9%
+
+DARKSTORE METRICS:
+  darkstore_coverage: 100.00
+  avg_darkstore_queue: 0.79
+
+OTHER METRICS:
+  completed_orders: 32684
+  active_riders: 1335
+  available_riders: 2
+  last_full_metrics_update_simpy_time: 53740.39199999726
+  idle_riders: 2
+  last_full_network_metrics_update_simpy_time: 53740.39199999726
+
+Simulation progress: 61.1% complete
+
+Press Ctrl+C to stop the simulation
+Simulation Progress:  61%|███████████████████████▊               | 54037.4/88466.0 [12:59:34<1:00:54]

@@ -1,0 +1,162 @@
+/* Main CSS Import File - Properly Modularized
+ * CSS structure:
+ * 1. Base styles for global elements (base.css)
+ * 2. Layout for page structure (layout.css)
+ * 3. Utility classes for common tasks (utilities.css)
+ * 4. Components for reusable UI elements (components/*.css)
+ * 5. Feature-specific styles (features/*.css)
+ * 6. App-specific styles (simple_delivery.css) - contains app variables and specific styling
+ */
+
+/* Base Styles */
+@import url('./base.css');
+
+/* Layout */
+@import url('./layout.css');
+
+/* Utilities */
+@import url('./utilities.css');
+
+/* Components */
+@import url('./components/buttons.css');
+@import url('./components/markers.css');
+@import url('./components/modals.css');
+@import url('./components/cards.css');
+@import url('./components/metrics-dashboard.css');
+@import url('./components/forms.css');
+@import url('./components/tooltips.css');
+
+/* Features */
+@import url('./features/map.css');
+@import url('./features/sidebar.css');
+@import url('./features/orders.css');
+@import url('./features/riders.css');
+@import url('./features/dashboard.css');
+@import url('./features/h3-hotspots.css');
+@import url('./darkstore.css');
+
+/* Simple Delivery App Styles */
+@import url('./simple_delivery.css');
+
+/* Z-index fixes - load last to override all other z-index values */
+@import url('./z-index-fix.css');
+
+/* Existing CSS files */
+@import 'styles.css';
+
+/* Right side stats styles */
+.stats-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+
+.order-history-sidebar .stat-card {
+    background-color: rgba(33, 36, 43, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.order-history-sidebar .stat-card h4 {
+    color: #8a8f98;
+    font-size: 0.85rem;
+    margin: 0 0 8px 0;
+    font-weight: 500;
+}
+
+.order-history-sidebar .stat-value {
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* Platform breakdown styles for right sidebar */
+.platform-breakdown {
+    margin-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 8px;
+}
+
+.platform-subcard {
+    background-color: rgba(20, 22, 25, 0.4);
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 8px;
+}
+
+.platform-subcard h5 {
+    color: #8a8f98;
+    margin: 0 0 8px 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.platform-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.mini-platform-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    min-width: 90px;
+}
+
+.mini-platform-pill .platform-label {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+}
+
+.mini-platform-pill .platform-count {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    padding: 0 4px;
+    min-width: 20px;
+    text-align: center;
+    font-weight: 600;
+    color: white;
+}
+
+/* Platform-specific colors */
+.mini-platform-pill.zomato {
+    background-color: #CB202D;
+}
+
+.mini-platform-pill.swiggy {
+    background-color: #FC8019;
+}
+
+.mini-platform-pill.zepto {
+    background-color: #8F6BFF;
+}
+
+.mini-platform-pill.blinkit {
+    background-color: #FFD700;
+}
+
+.mini-platform-pill.blinkit .platform-label {
+    color: #333;
+}
+
+.mini-platform-pill.blinkit .platform-count {
+    color: #333;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.mini-platform-pill.instamart {
+    background-color: #F97316;
+}
+.mini-platform-pill.others { background-color: #607D8B; color: white; } .mini-platform-pill.others .platform-label { color: rgba(255, 255, 255, 0.9); } .mini-platform-pill.others .platform-count { color: white; font-weight: bold; }
